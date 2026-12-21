@@ -4,7 +4,7 @@
   "private": true,
   "license": "AGPL-3.0-only",
   "description": "Open-source, self-hostable dynamic QR code, digital business card, landing page, analytics, and bulk management platform.",
-  "packageManager": "pnpm@9.15.0",
+  "packageManager": "pnpm@9.15.9",
   "engines": {
     "node": ">=20.0.0",
     "pnpm": ">=9.0.0"
