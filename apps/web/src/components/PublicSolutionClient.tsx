@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { interpretWalletApiResult } from "@/lib/google-wallet-save";
 
 interface Props {
   slug: string;
@@ -151,21 +152,12 @@ export function PublicSolutionClient({
         }),
       });
       const data = await res.json();
-      if (!res.ok) {
-        setWalletStatus("Could not prepare wallet pass right now.");
-        return;
+      const outcome = interpretWalletApiResult(provider, res.ok, data);
+      if (outcome.saveUrl) {
+        setWalletSaveUrl(outcome.saveUrl);
+        window.open(outcome.saveUrl, "_blank", "noopener,noreferrer");
       }
-      if (provider === "google" && data.mode === "live" && data.saveUrl) {
-        setWalletSaveUrl(data.saveUrl);
-        window.open(data.saveUrl, "_blank", "noopener,noreferrer");
-        setWalletStatus("Google Wallet pass is ready.");
-      } else if (provider === "apple") {
-        setWalletStatus(
-          "Apple Wallet passes are not enabled on this workspace yet. Use Save Contact (.vcf) or Google Wallet."
-        );
-      } else {
-        setWalletStatus("Wallet pass signing is not configured on this workspace yet.");
-      }
+      setWalletStatus(outcome.status);
     } catch {
       setWalletStatus("Network error while preparing wallet pass.");
     } finally {
