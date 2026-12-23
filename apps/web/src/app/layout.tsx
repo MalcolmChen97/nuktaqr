@@ -15,9 +15,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NuktaQR | Dynamic QR Studio & Digital Identity Platform",
+  title: "NuktaQR",
   description:
-    "Open-source dynamic QR platform with 32 solutions, visual QR studio, edge analytics, bulk print sheets, Google Wallet passes, and enterprise controls.",
+    "Open-source dynamic QR codes, hosted pages, scan analytics, bulk print sheets, and wallet passes.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -111,7 +111,7 @@ export default function AnalyticsPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-[#0E1726]">Analytics & Pixels</h1>
           <p className="mt-1 text-sm text-[#526075]">
-            Track scan volume, geography, devices, and retargeting tags across your dynamic QR codes.
+            See scan counts, locations, devices, and tracking pixels for your dynamic QR codes.
           </p>
         </div>
         <a
@@ -155,7 +155,7 @@ export default function AnalyticsPage() {
             Retargeting Pixels & Cookie Consent
           </h2>
           <p className="mt-0.5 text-xs text-[#526075]">
-            Inject Google Analytics 4, Meta Pixel, or Google Tag Manager onto your hosted landing pages.
+            Add Google Analytics 4, Meta Pixel, or Google Tag Manager to hosted landing pages.
           </p>
         </div>
 
@@ -205,7 +205,7 @@ export default function AnalyticsPage() {
             onChange={(e) => setCookieBanner(e.target.checked)}
             className="h-4 w-4 rounded border-[#E2E7EE] accent-[#0D6E6E]"
           />
-          Show GDPR Cookie Consent Banner on hosted landing pages
+          Show a cookie consent banner on hosted landing pages
         </label>
 
         <button

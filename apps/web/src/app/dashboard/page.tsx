@@ -131,7 +131,7 @@ export default function DashboardPage() {
             {showTrash ? "Trash" : "QR codes"}
           </h1>
           <p className="mt-1 text-sm text-[#526075]">
-            Manage dynamic destinations, folders, duplicates, and short links.
+            Edit destinations, organize folders, duplicate codes, and copy short links.
           </p>
         </div>
         <Link
@@ -233,7 +233,7 @@ export default function DashboardPage() {
           <div className="px-6 py-14 text-center">
             <p className="text-sm font-medium text-[#0E1726]">No QR codes here yet</p>
             <p className="mt-1 text-xs text-[#526075]">
-              Build your first dynamic QR code in the studio to start tracking scans.
+              Create a dynamic QR code in the studio to start tracking scans.
             </p>
             <Link
               href="/"

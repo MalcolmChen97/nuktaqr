@@ -143,7 +143,7 @@ export const ssoProviders = pgTable("sso_providers", {
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
-// --- White-Label Custom Domains (Cloudflare for SaaS / Caddy) ---
+// --- Custom domains ---
 export const customDomains = pgTable(
   "custom_domains",
   {

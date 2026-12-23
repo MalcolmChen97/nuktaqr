@@ -74,7 +74,7 @@ export default function LoginPage() {
         <p className="mt-1 text-xs text-[#526075]">
           {mfaChallenge
             ? "Enter the 6-digit code from your authenticator app."
-            : "Manage dynamic QR codes, analytics, and custom domains."}
+            : "Sign in to manage QR codes, analytics, and custom domains."}
         </p>
 
         {error && (

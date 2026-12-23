@@ -122,7 +122,7 @@ export function PublicSolutionClient({
         return;
       }
       setShowExchange(false);
-      setStatusMsg({ type: "ok", text: "Contact details shared successfully." });
+      setStatusMsg({ type: "ok", text: "Contact details sent." });
       setExName("");
       setExEmail("");
       setExPhone("");
@@ -182,7 +182,7 @@ export function PublicSolutionClient({
         setStatusMsg({ type: "err", text: "Could not submit your response. Please try again." });
         return;
       }
-      setStatusMsg({ type: "ok", text: "Thank you! Your response has been recorded." });
+      setStatusMsg({ type: "ok", text: "Your response was recorded." });
       if (solutionType === "feedback" && rating >= 4 && str("googleReviewUrl")) {
         window.open(str("googleReviewUrl"), "_blank", "noopener,noreferrer");
       }
@@ -211,7 +211,7 @@ export function PublicSolutionClient({
         setStatusMsg({ type: "err", text: "Could not send alert. Please call the owner directly." });
         return;
       }
-      setStatusMsg({ type: "ok", text: "Owner alert logged. Thank you for helping reunite this pet." });
+      setStatusMsg({ type: "ok", text: "Owner alert sent." });
       setExName("");
       setExPhone("");
       setExNotes("");

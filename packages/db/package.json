@@ -2,6 +2,7 @@
   "name": "@nuktaqr/db",
   "version": "0.1.0",
   "private": true,
+  "description": "Drizzle schema, database client, and seed script for NuktaQR.",
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",

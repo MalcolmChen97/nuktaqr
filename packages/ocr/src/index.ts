@@ -9,8 +9,7 @@ export interface ParsedBusinessCard {
 }
 
 /**
- * Deterministic $0 parser that structures OCR text from Tesseract.js / PaddleOCR
- * into CRM contact fields (also serves as fallback when no BYOK vision LLM key is set).
+ * Parses OCR text into contact fields. Used as the local fallback when no vision API key is set.
  */
 export function parseBusinessCardText(rawText: string): ParsedBusinessCard {
   const lines = rawText
