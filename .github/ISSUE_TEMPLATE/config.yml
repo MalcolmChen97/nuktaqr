@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Self-hosting notes
+    url: https://github.com/princenzmw/nuktaqr/blob/main/docs/DEPLOY_NZAMUWE_ZERO_DOLLAR.md
+    about: Host the web app, database, object storage, and edge redirect worker.
+  - name: Contributing guide
+    url: https://github.com/princenzmw/nuktaqr/blob/main/CONTRIBUTING.md
+    about: Local setup, checks, and pull request guidelines.
+  - name: Security report
+    url: https://github.com/princenzmw/nuktaqr/security/advisories/new
+    about: Report a vulnerability privately. Do not open a public issue.

@@ -10,9 +10,25 @@ The public install uses these hostnames:
 
 Replace those hostnames for your own install.
 
-## Web app
+## Docker Compose
+
+`docker-compose.yml` starts Postgres, Redis, RustFS, and Mailpit for local development. The web app still runs on the host with `pnpm dev`.
+
+To run the web app in Docker as well:
 
 ```bash
+cp .env.example .env
+docker compose -f docker-compose.prod.yml up -d --build
+docker compose -f docker-compose.prod.yml exec web pnpm db:push
+docker compose -f docker-compose.prod.yml exec web pnpm db:seed
+```
+
+Open `http://localhost:3000`. Replace placeholder secrets before you expose the install. Rebuild the image after changing `NEXT_PUBLIC_*` URLs.
+
+## Web app on a Node host
+
+```bash
+pnpm install
 pnpm build
 pnpm --filter @nuktaqr/web start
 ```
@@ -25,6 +41,10 @@ Copy `.env.production.example` and set the values for your host. At minimum, set
 - S3-compatible storage: `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_FORCE_PATH_STYLE`
 
 Then run `pnpm db:push` and, if you want the demo card, `pnpm db:seed`.
+
+## Vercel
+
+The public web app is a Next.js deployment on Vercel. Import the GitHub repository, add the variables from `.env.production.example`, and point the project at `apps/web` if Vercel does not detect the workspace automatically. Then run `pnpm db:push` against the production database.
 
 ## Edge redirect worker
 

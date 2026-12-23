@@ -6,10 +6,25 @@ const connectionString =
   process.env.DATABASE_URL ??
   "postgresql://nuktaqr:nuktaqr_dev_password@localhost:5432/nuktaqr";
 
-const isLocal =
-  connectionString.includes("localhost") ||
-  connectionString.includes("127.0.0.1") ||
-  connectionString.includes("nuktaqr-postgres");
+function isLocalDatabaseUrl(url: string): boolean {
+  try {
+    const hostname = new URL(url).hostname;
+    return (
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      hostname === "postgres" ||
+      hostname === "nuktaqr-postgres"
+    );
+  } catch {
+    return (
+      url.includes("localhost") ||
+      url.includes("127.0.0.1") ||
+      url.includes("nuktaqr-postgres")
+    );
+  }
+}
+
+const isLocal = isLocalDatabaseUrl(connectionString);
 
 const globalForDb = globalThis as unknown as {
   nuktaqrSql?: ReturnType<typeof postgres>;

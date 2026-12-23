@@ -7,6 +7,12 @@ NuktaQR is an open-source, self-hostable platform for dynamic QR codes, hosted l
 
 The studio can create static or dynamic codes, render print files, and serve hosted pages at `/p/[slug]`. The dashboard covers QR management, analytics, bulk print sheets, assets, contacts, custom domains, team access, API keys, and MFA.
 
+![NuktaQR studio showing a digital business card draft, live QR preview, and print export controls](docs/screenshots/studio.png)
+
+![Hosted NuktaQR demo card for Prince Nzamuwe with save-contact and wallet actions](docs/screenshots/demo-card.png)
+
+![Saved NuktaQR business card pass in Google Wallet](docs/screenshots/google-wallet-pass.png)
+
 ## Tech stack
 
 - pnpm workspaces and Turborepo
@@ -33,7 +39,7 @@ packages/
 
 ## Local development
 
-You need Node.js 20 or newer, pnpm 9, and Docker with Compose.
+You need Node.js 20 or newer, pnpm 9.15.9, and Docker with Compose.
 
 ```bash
 git clone https://github.com/princenzmw/nuktaqr.git
@@ -45,6 +51,13 @@ On Windows PowerShell, copy the env file with:
 
 ```powershell
 Copy-Item .env.example .env
+```
+
+If `pnpm` is missing or not 9.15.9:
+
+```bash
+corepack enable
+corepack prepare pnpm@9.15.9 --activate
 ```
 
 `.env.example` already uses the RustFS keys from `docker-compose.yml`. Then start the stack:
@@ -67,7 +80,7 @@ Local URLs and ports:
 - Postgres: `localhost:5432`
 - Redis: `localhost:6379`
 - RustFS API: `http://localhost:9000`
-- RustFS console: `http://localhost:9001` (`rustfsadmin` / `rustfsadmin123456`)
+- RustFS console: `http://localhost:9001/rustfs/console/` (`rustfsadmin` / `rustfsadmin123456`)
 - Mailpit SMTP: `localhost:1025`
 - Mailpit UI: `http://localhost:8025`
 
@@ -95,8 +108,40 @@ pnpm build
 
 NuktaQR runs as two services.
 
-1. Web app (`apps/web`): studio, dashboard, public pages, and `/api/v1`. Build with `pnpm build`, then start with `pnpm --filter @nuktaqr/web start`.
-2. Edge redirect worker (`apps/edge-redirect`): looks up a short-link slug, records scan metadata, and redirects to the hosted page or destination URL. Deploy with `pnpm --filter @nuktaqr/edge-redirect deploy`.
+1. Web app (`apps/web`): studio, dashboard, public pages, and `/api/v1`.
+2. Edge redirect worker (`apps/edge-redirect`): looks up a short-link slug, records scan metadata, and redirects to the hosted page or destination URL.
+
+`docker-compose.yml` starts local Postgres, Redis, RustFS, and Mailpit. The Next.js app still runs with `pnpm dev` or `pnpm --filter @nuktaqr/web start` on the host.
+
+### Docker Compose for the web app
+
+To run the web app in Docker with the same backing services:
+
+```bash
+cp .env.example .env
+docker compose -f docker-compose.prod.yml up -d --build
+docker compose -f docker-compose.prod.yml exec web pnpm db:push
+docker compose -f docker-compose.prod.yml exec web pnpm db:seed
+```
+
+Then open `http://localhost:3000`. Replace the placeholder secrets in `.env` before exposing the install. `NEXT_PUBLIC_*` values are baked in at image build time. Rebuild after you change the public URLs.
+
+Stop the local `docker-compose.yml` stack first if those ports are already in use.
+
+### Node on a server
+
+```bash
+pnpm install
+pnpm build
+pnpm db:push
+pnpm --filter @nuktaqr/web start
+```
+
+### Vercel
+
+The public web app at [https://qr.nzamuwe.com](https://qr.nzamuwe.com) is a Next.js deployment on Vercel. Import this repository, add the variables from `.env.production.example`, and point the project at `apps/web` if Vercel does not detect the workspace automatically. After the first deploy, run `pnpm db:push` against the production database.
+
+### Shared production settings
 
 Use `.env.example` for local defaults and `.env.production.example` as a production starting point. Set these groups for a hosted install:
 
@@ -111,9 +156,15 @@ Use `.env.example` for local defaults and `.env.production.example` as a product
 
 Apple Wallet variables are present in the env templates. Live Apple passes stay off until those certificates are configured.
 
-Edit `apps/edge-redirect/wrangler.toml` so `APP_ORIGIN` points at your web app and the worker route matches your short-link hostname. The committed production block currently targets the public nzamuwe.com deployment.
+Deploy the worker with `pnpm --filter @nuktaqr/edge-redirect deploy`. Edit `apps/edge-redirect/wrangler.toml` so `APP_ORIGIN` points at your web app and the worker route matches your short-link hostname. The committed production block currently targets the public nzamuwe.com deployment.
 
 The same hosting notes are in [docs/DEPLOY_NZAMUWE_ZERO_DOLLAR.md](./docs/DEPLOY_NZAMUWE_ZERO_DOLLAR.md).
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for local setup, checks, and pull request guidelines. Issues labeled `good first issue` or `help wanted` are a good place to start.
+
+Please follow the [Code of Conduct](./CODE_OF_CONDUCT.md). Report security issues privately as described in [SECURITY.md](./SECURITY.md).
 
 ## License
 
