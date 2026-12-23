@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { parseHideNuktaBranding } from "@nuktaqr/solutions";
 import { interpretWalletApiResult } from "@/lib/google-wallet-save";
 
 interface Props {
@@ -19,7 +21,26 @@ function parsePipeLines(raw: unknown): Array<string[]> {
     .map((l) => l.split("|").map((p) => p.trim()));
 }
 
-export function PublicSolutionClient({
+function PublicCardFooter() {
+  const linkClass =
+    "rounded-sm text-[#526075] underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6E6E] dark:text-slate-300 dark:focus-visible:outline-teal-300";
+
+  return (
+    <footer className="px-4 py-6 text-center text-xs text-[#526075] dark:text-slate-300">
+      <Link href="/" className={linkClass}>
+        Made with NuktaQR
+      </Link>
+      <span className="px-2" aria-hidden="true">
+        ·
+      </span>
+      <Link href="/register" className={linkClass}>
+        Create yours
+      </Link>
+    </footer>
+  );
+}
+
+function PublicSolutionPageBody({
   slug,
   name,
   solutionType,
@@ -74,7 +95,7 @@ export function PublicSolutionClient({
 
   if (!unlocked) {
     return (
-      <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center bg-[#F7F8FA] px-4">
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center bg-[#F7F8FA] px-4 dark:bg-[#0E1726]">
         <form
           onSubmit={handleUnlock}
           className="space-y-4 rounded-2xl border border-[#E2E7EE] bg-white p-7 shadow-sm"
@@ -232,7 +253,7 @@ export function PublicSolutionClient({
       .join("");
 
     return (
-      <main className="min-h-screen bg-[#F7F8FA] px-4 py-10">
+      <main className="flex-1 bg-[#F7F8FA] dark:bg-[#0E1726] px-4 py-10">
         <div className="mx-auto max-w-md overflow-hidden rounded-3xl border border-[#E2E7EE] bg-white shadow-sm">
           <div className="bg-[#0E1726] px-6 py-8 text-center text-white">
             <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#0D6E6E] text-2xl font-bold text-white">
@@ -401,7 +422,7 @@ export function PublicSolutionClient({
   if (solutionType === "multi-url" || solutionType === "social-media") {
     const links = parsePipeLines(payload.linksText);
     return (
-      <main className="min-h-screen bg-[#F7F8FA] px-4 py-12 text-center">
+      <main className="flex-1 bg-[#F7F8FA] dark:bg-[#0E1726] px-4 py-12 text-center">
         <div className="mx-auto max-w-md">
           <h1 className="text-2xl font-bold text-[#0E1726]">{str("headline") || name}</h1>
           {str("bio") && <p className="mt-2 text-sm text-[#526075]">{str("bio")}</p>}
@@ -431,7 +452,7 @@ export function PublicSolutionClient({
       .filter(Boolean);
 
     return (
-      <main className="min-h-screen bg-[#F7F8FA] px-4 py-12">
+      <main className="flex-1 bg-[#F7F8FA] dark:bg-[#0E1726] px-4 py-12">
         <form
           onSubmit={submitForm}
           className="mx-auto max-w-md space-y-4 rounded-2xl border border-[#E2E7EE] bg-white p-6 shadow-sm"
@@ -496,7 +517,7 @@ export function PublicSolutionClient({
   // --- 4. Pet ID Tag ---
   if (solutionType === "pet-id-tag") {
     return (
-      <main className="min-h-screen bg-[#F7F8FA] px-4 py-10">
+      <main className="flex-1 bg-[#F7F8FA] dark:bg-[#0E1726] px-4 py-10">
         <div className="mx-auto max-w-md space-y-4 rounded-3xl border border-amber-200 bg-white p-6 shadow-sm">
           <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
             PET ID TAG
@@ -562,7 +583,7 @@ export function PublicSolutionClient({
   // --- 5. Medical Alert ID ---
   if (solutionType === "medical-alert") {
     return (
-      <main className="min-h-screen bg-[#F7F8FA] px-4 py-10">
+      <main className="flex-1 bg-[#F7F8FA] dark:bg-[#0E1726] px-4 py-10">
         <div className="mx-auto max-w-md overflow-hidden rounded-3xl border border-red-200 bg-white shadow-sm">
           <div className="bg-red-600 p-6 text-white">
             <p className="text-xs font-bold uppercase tracking-widest">Emergency Medical Alert</p>
@@ -599,7 +620,7 @@ export function PublicSolutionClient({
   // --- 6. Coupon ---
   if (solutionType === "coupon") {
     return (
-      <main className="min-h-screen bg-[#F7F8FA] px-4 py-12 text-center">
+      <main className="flex-1 bg-[#F7F8FA] dark:bg-[#0E1726] px-4 py-12 text-center">
         <div className="mx-auto max-w-md rounded-3xl border-2 border-dashed border-[#0E1726] bg-white p-8 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-widest text-[#526075]">
             {str("brand") || name}
@@ -624,7 +645,7 @@ export function PublicSolutionClient({
     const items = parsePipeLines(payload.itemsText);
     const currency = str("currency") || "KES";
     return (
-      <main className="min-h-screen bg-[#F7F8FA] px-4 py-10">
+      <main className="flex-1 bg-[#F7F8FA] dark:bg-[#0E1726] px-4 py-10">
         <div className="mx-auto max-w-xl">
           <h1 className="text-2xl font-bold text-[#0E1726]">{str("restaurantName") || name}</h1>
           <div className="mt-6 space-y-3">
@@ -653,7 +674,7 @@ export function PublicSolutionClient({
   // --- 8. Celebration QR ---
   if (solutionType === "celebration") {
     return (
-      <main className="min-h-screen bg-[#F7F8FA] px-4 py-14 text-center">
+      <main className="flex-1 bg-[#F7F8FA] dark:bg-[#0E1726] px-4 py-14 text-center">
         <div className="mx-auto max-w-md rounded-3xl bg-gradient-to-br from-[#0E1726] via-[#0D6E6E] to-teal-500 p-8 text-white shadow-xl">
           <p className="text-xs font-semibold uppercase tracking-widest opacity-80">Celebration</p>
           <h1 className="mt-2 text-3xl font-extrabold">{str("occasion") || name}</h1>
@@ -669,7 +690,7 @@ export function PublicSolutionClient({
 
   // --- 9. Universal Renderer ---
   return (
-    <main className="min-h-screen bg-[#F7F8FA] px-4 py-10">
+    <main className="flex-1 bg-[#F7F8FA] dark:bg-[#0E1726] px-4 py-10">
       <div className="mx-auto max-w-xl space-y-4 rounded-2xl border border-[#E2E7EE] bg-white p-7 shadow-sm">
         <span className="inline-block rounded-full bg-[#0D6E6E]/10 px-3 py-1 text-xs font-semibold uppercase text-[#0D6E6E]">
           {solutionType}
@@ -758,5 +779,18 @@ export function PublicSolutionClient({
         </div>
       </div>
     </main>
+  );
+}
+
+export function PublicSolutionClient(props: Props) {
+  const hideBranding = parseHideNuktaBranding(props.payload.hideNuktaBranding);
+
+  return (
+    <div className="flex min-h-screen flex-col bg-[#F7F8FA] dark:bg-[#0E1726]">
+      <div className="flex flex-1 flex-col">
+        <PublicSolutionPageBody {...props} />
+      </div>
+      {hideBranding ? null : <PublicCardFooter />}
+    </div>
   );
 }

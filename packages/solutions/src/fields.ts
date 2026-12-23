@@ -16,6 +16,17 @@ const DEFAULT_FIELDS: SolutionField[] = [
   { key: "ctaUrl", label: "Primary Button URL", type: "url", placeholder: "https://nzamuwe.com" },
 ];
 
+const HIDE_NUKTA_BRANDING_FIELD: SolutionField = {
+  key: "hideNuktaBranding",
+  label: "Hide NuktaQR footer on the public page",
+  type: "checkbox",
+};
+
+/** True only when the stored payload value is the boolean `true`. */
+export function parseHideNuktaBranding(value: unknown): boolean {
+  return value === true;
+}
+
 export const SOLUTION_FIELDS: Record<string, SolutionField[]> = {
   url: [
     { key: "targetUrl", label: "Destination URL", type: "url", placeholder: "https://nzamuwe.com", required: true },
@@ -195,7 +206,11 @@ export const SOLUTION_FIELDS: Record<string, SolutionField[]> = {
 };
 
 export function getFieldsForSolution(solutionId: string): SolutionField[] {
-  return SOLUTION_FIELDS[solutionId] ?? DEFAULT_FIELDS;
+  const fields = SOLUTION_FIELDS[solutionId] ?? DEFAULT_FIELDS;
+  if (fields.some((field) => field.key === HIDE_NUKTA_BRANDING_FIELD.key)) {
+    return fields;
+  }
+  return [...fields, HIDE_NUKTA_BRANDING_FIELD];
 }
 
 /**
