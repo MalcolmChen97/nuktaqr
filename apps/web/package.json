@@ -17,7 +17,7 @@
     "@nuktaqr/qr-engine": "workspace:*",
     "@nuktaqr/solutions": "workspace:*",
     "@nuktaqr/wallet": "workspace:*",
-    "drizzle-orm": "^0.38.3",
+    "drizzle-orm": "^0.45.4",
     "next": "^15.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
