@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db, qrCodes } from "@nuktaqr/db";
-import { buildVCard4 } from "@nuktaqr/solutions";
+import { buildVCard4, parseSocialLinksText } from "@nuktaqr/solutions";
 
 export async function GET(
   _req: Request,
@@ -24,6 +24,7 @@ export async function GET(
     website: p.website,
     address: p.address,
     note: p.bio,
+    socialLinks: parseSocialLinksText(p.socialLinksText),
   });
 
   return new NextResponse(vcf, {
