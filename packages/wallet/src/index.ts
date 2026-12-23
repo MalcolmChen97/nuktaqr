@@ -10,7 +10,7 @@ export interface BusinessCardPassInput {
 }
 
 /**
- * Generates a signed Google Wallet "Add to Google Wallet" save URL ($0 with Google Wallet Console).
+ * Generates a signed Google Wallet save URL.
  */
 export async function createGoogleWalletSaveUrl(
   input: BusinessCardPassInput
@@ -69,7 +69,7 @@ export async function createGoogleWalletSaveUrl(
 
 /**
  * Builds an Apple Wallet pass.json manifest.
- * Runs in preview mode at $0; signs into a live .pkpass when Apple Pass Type ID certs are provided in .env.
+ * Builds an Apple Wallet pass manifest. Signs a live .pkpass when Apple Pass Type ID certs are set.
  */
 export function buildAppleWalletPassManifest(input: BusinessCardPassInput): {
   mode: "live" | "preview";

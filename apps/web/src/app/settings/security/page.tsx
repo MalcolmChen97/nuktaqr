@@ -83,7 +83,7 @@ export default function SecuritySettingsPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-[#0E1726]">Security & MFA</h1>
         <p className="mt-1 text-sm text-[#526075]">
-          Protect your NuktaQR workspace with time-based one-time passwords (TOTP).
+          Add a time-based one-time password from an authenticator app.
         </p>
       </div>
 

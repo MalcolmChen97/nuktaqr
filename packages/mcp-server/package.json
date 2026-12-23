@@ -2,6 +2,7 @@
   "name": "@nuktaqr/mcp-server",
   "version": "0.1.0",
   "private": true,
+  "description": "MCP server that lists and manages NuktaQR codes through the web API.",
   "type": "module",
   "bin": {
     "nuktaqr-mcp": "./src/index.ts"

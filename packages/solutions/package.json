@@ -2,6 +2,7 @@
   "name": "@nuktaqr/solutions",
   "version": "0.1.0",
   "private": true,
+  "description": "QR solution registry and field definitions for NuktaQR.",
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",

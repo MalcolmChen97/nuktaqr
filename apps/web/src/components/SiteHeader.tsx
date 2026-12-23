@@ -73,7 +73,7 @@ export function SiteHeader() {
                 href="/register"
                 className="rounded-lg bg-[#0D6E6E] px-4 py-2 font-medium text-white hover:bg-[#0A5757]"
               >
-                Get started
+                Create account
               </Link>
             </>
           )}

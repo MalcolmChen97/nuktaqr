@@ -126,7 +126,7 @@ export default function AssetsPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-[#0E1726]">Asset Manager</h1>
           <p className="mt-1 text-sm text-[#526075]">
-            Upload logos, PDFs, and background images (up to 15 MB) hosted on your CDN for QR Studio.
+            Upload logos, PDFs, and background images up to 15 MB for use in the studio.
           </p>
         </div>
         <label className="inline-flex cursor-pointer items-center rounded-lg bg-[#0D6E6E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A5757]">
@@ -157,7 +157,7 @@ export default function AssetsPage() {
         <div className="rounded-2xl border border-dashed border-[#E2E7EE] bg-white p-10 text-center">
           <p className="text-sm font-semibold text-[#0E1726]">No assets uploaded yet</p>
           <p className="mt-1 text-xs text-[#526075]">
-            Upload a PNG/SVG logo or PDF brochure to reuse its public URL across your QR codes.
+            Upload a logo or PDF to reuse its public URL on your QR codes.
           </p>
         </div>
       ) : (

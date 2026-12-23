@@ -76,7 +76,7 @@ export default function CrmPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-[#0E1726]">Contacts & Forms</h1>
         <p className="mt-1 text-sm text-[#526075]">
-          Review exchanged business card leads, form and feedback submissions, and event ticket check-ins.
+          Review contact exchanges, form and feedback submissions, and event ticket check-ins.
         </p>
       </div>
 
@@ -126,7 +126,7 @@ export default function CrmPage() {
           <div className="mt-4 h-16 animate-pulse rounded-xl bg-[#F7F8FA]" />
         ) : contacts.length === 0 ? (
           <p className="mt-2 text-xs text-[#526075]">
-            No contacts collected yet. Enable Two-Way Contact Exchange on a Digital Business Card or scan a card with OCR.
+            No contacts yet. Turn on contact exchange on a digital business card, or extract a card with OCR.
           </p>
         ) : (
           <div className="mt-3 divide-y divide-[#E2E7EE] text-sm">

@@ -50,7 +50,7 @@ export default function RegisterPage() {
 
         <h1 className="mt-6 text-xl font-bold text-[#0E1726]">Create your workspace</h1>
         <p className="mt-1 text-xs text-[#526075]">
-          Start creating dynamic QR codes, landing pages, and print sheets.
+          Create dynamic QR codes, landing pages, and print sheets.
         </p>
 
         {error && (

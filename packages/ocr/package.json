@@ -2,6 +2,7 @@
   "name": "@nuktaqr/ocr",
   "version": "0.1.0",
   "private": true,
+  "description": "Business card text parser for NuktaQR contact fields.",
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",

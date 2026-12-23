@@ -98,7 +98,7 @@ export default function BulkPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-[#0E1726]">Bulk & Print Sheets</h1>
         <p className="mt-1 text-sm text-[#526075]">
-          Generate dozens of dynamic QR codes from a single CSV and export ready-to-print A4 PDF sheets.
+          Create dynamic QR codes from a CSV file and download A4 PDF print sheets.
         </p>
       </div>
 
@@ -206,7 +206,7 @@ export default function BulkPage() {
           <div className="mt-4 h-16 animate-pulse rounded-xl bg-[#F7F8FA]" />
         ) : batches.length === 0 ? (
           <p className="mt-3 text-xs text-[#526075]">
-            No bulk batches yet. Upload a CSV above to generate your first print sheet.
+            No bulk batches yet. Upload a CSV above to create codes and a print sheet.
           </p>
         ) : (
           <div className="mt-3 divide-y divide-[#E2E7EE]">

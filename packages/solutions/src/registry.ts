@@ -17,14 +17,14 @@ export interface SolutionDefinition {
 }
 
 /**
- * Complete 32-solution registry achieving 1:1 coverage with QRCodeChimp's solutions catalog.
+ * NuktaQR solution catalog.
  */
 export const QR_SOLUTIONS: readonly SolutionDefinition[] = [
   { id: "url", name: "Website URL", category: "marketing", supportsStatic: true, supportsDynamic: true, hasHostedPage: false, description: "Direct or tracked dynamic redirect to any web address." },
   { id: "digital-business-card", name: "Digital Business Card", category: "business", supportsStatic: false, supportsDynamic: true, hasHostedPage: true, description: "Mobile profile with vCard save, contact exchange, NFC, and Apple/Google Wallet." },
   { id: "multi-url", name: "Multi-URL (Link in Bio)", category: "marketing", supportsStatic: false, supportsDynamic: true, hasHostedPage: true, description: "Unified landing page combining websites, social links, and CTAs." },
   { id: "gs1", name: "GS1 Digital Link", category: "products", supportsStatic: true, supportsDynamic: true, hasHostedPage: true, description: "GTIN/lot/serial GS1 Digital Link compliant product traceability QR." },
-  { id: "product", name: "Product Page", category: "products", supportsStatic: false, supportsDynamic: true, hasHostedPage: true, description: "Packaging experience with specs, manuals, videos, and support." },
+  { id: "product", name: "Product Page", category: "products", supportsStatic: false, supportsDynamic: true, hasHostedPage: true, description: "Product page with specs, manuals, videos, and support." },
   { id: "form", name: "Form QR Code", category: "forms-events", supportsStatic: false, supportsDynamic: true, hasHostedPage: true, description: "Custom lead-capture, registration, and survey forms with response export." },
   { id: "pdf", name: "PDF to QR", category: "media", supportsStatic: false, supportsDynamic: true, hasHostedPage: true, description: "Hosted PDF viewer and download page for brochures and manuals." },
   { id: "pdf-gallery", name: "PDF Gallery", category: "media", supportsStatic: false, supportsDynamic: true, hasHostedPage: true, description: "Multi-document library behind one QR code." },

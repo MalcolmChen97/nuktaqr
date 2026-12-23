@@ -320,14 +320,14 @@ export function QrStudioPreview() {
       if (!res.ok) {
         setStatusMsg({
           type: "error",
-          text: res.status === 401 ? "Sign in first to upload assets to R2." : (data.error ?? "Upload failed"),
+          text: res.status === 401 ? "Sign in first to upload assets." : (data.error ?? "Upload failed"),
         });
         return;
       }
       const url = data.data?.publicUrl || data.data?.url || data.url;
       if (url) {
         updateSnap((p) => ({ ...p, logoUrl: url }));
-        setStatusMsg({ type: "ok", text: "Logo uploaded to Cloudflare R2 and applied." });
+        setStatusMsg({ type: "ok", text: "Logo uploaded and applied." });
       }
     } finally {
       setUploadingLogo(false);
@@ -558,7 +558,7 @@ export function QrStudioPreview() {
             onChange={(e) => setCmykPrepress(e.target.checked)}
             className="h-3.5 w-3.5 accent-[#0D6E6E]"
           />
-          <span>PDF Pre-Press: DeviceCMYK + 3mm bleed & crop marks</span>
+          <span>PDF prepress: CMYK, 3 mm bleed, and crop marks</span>
         </label>
 
         <div className="grid grid-cols-2 gap-2">
@@ -1082,7 +1082,7 @@ export function QrStudioPreview() {
                   <div className="flex gap-1.5">
                     <input
                       id="logo-url-input"
-                      placeholder="https://assets.nzamuwe.com/..."
+                      placeholder="https://..."
                       value={snap.logoUrl}
                       onChange={(e) => updateSnap((p) => ({ ...p, logoUrl: e.target.value }))}
                       className="min-w-0 flex-1 rounded-lg border border-[#E2E7EE] px-2.5 py-1.5 text-xs"
@@ -1100,11 +1100,11 @@ export function QrStudioPreview() {
                 </div>
                 <div>
                   <label htmlFor="bg-image-input" className="mb-1 block text-xs font-medium text-[#475569]">
-                    Decorate picture URL
+                    Background image URL
                   </label>
                   <input
                     id="bg-image-input"
-                    placeholder="https://assets.nzamuwe.com/..."
+                    placeholder="https://..."
                     value={snap.bgImageUrl}
                     onChange={(e) => updateSnap((p) => ({ ...p, bgImageUrl: e.target.value }))}
                     className="w-full rounded-lg border border-[#E2E7EE] px-2.5 py-1.5 text-xs"

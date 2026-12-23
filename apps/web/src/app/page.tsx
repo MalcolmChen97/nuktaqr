@@ -12,13 +12,13 @@ export default function HomePage() {
               QR design studio
             </h1>
             <p className="mt-1 text-sm text-[#526075]">
-              Create dynamic QR codes, hosted mobile pages, and print-ready 4096px PNG, SVG, PDF, or EPS exports.
+              Create dynamic QR codes, hosted mobile pages, and PNG, SVG, PDF, or EPS print files.
             </p>
           </div>
           <div className="flex items-center gap-2 text-xs text-[#526075]">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E7EE] bg-white px-3 py-1 font-medium text-[#0E1726]">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              32 solutions ready
+              32 solutions
             </span>
           </div>
         </div>

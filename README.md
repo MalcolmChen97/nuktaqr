@@ -47,14 +47,7 @@ On Windows PowerShell, copy the env file with:
 Copy-Item .env.example .env
 ```
 
-`docker-compose.yml` starts RustFS for local object storage. After copying `.env.example`, set the S3 keys to the Compose values:
-
-```
-S3_ACCESS_KEY_ID=rustfsadmin
-S3_SECRET_ACCESS_KEY=rustfsadmin123456
-```
-
-Then start the stack:
+`.env.example` already uses the RustFS keys from `docker-compose.yml`. Then start the stack:
 
 ```bash
 docker compose up -d
@@ -119,6 +112,8 @@ Use `.env.example` for local defaults and `.env.production.example` as a product
 Apple Wallet variables are present in the env templates. Live Apple passes stay off until those certificates are configured.
 
 Edit `apps/edge-redirect/wrangler.toml` so `APP_ORIGIN` points at your web app and the worker route matches your short-link hostname. The committed production block currently targets the public nzamuwe.com deployment.
+
+The same hosting notes are in [docs/DEPLOY_NZAMUWE_ZERO_DOLLAR.md](./docs/DEPLOY_NZAMUWE_ZERO_DOLLAR.md).
 
 ## License
 

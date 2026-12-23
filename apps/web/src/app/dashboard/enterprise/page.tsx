@@ -189,7 +189,7 @@ export default function EnterprisePage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-[#0E1726]">Domains, Team & API</h1>
           <p className="mt-1 text-sm text-[#526075]">
-            Manage white-label custom domains, sub-accounts, REST/MCP keys, webhooks, and AI card OCR.
+            Manage custom domains, sub-accounts, API keys, webhooks, and business card OCR.
           </p>
         </div>
         <a
@@ -214,7 +214,7 @@ export default function EnterprisePage() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="space-y-3 rounded-2xl border border-[#E2E7EE] bg-white p-6 shadow-sm">
-          <h2 className="text-base font-semibold text-[#0E1726]">White-Label Custom Domains</h2>
+          <h2 className="text-base font-semibold text-[#0E1726]">Custom domains</h2>
           <form onSubmit={addDomain} className="flex gap-2">
             <label htmlFor="custom-domain-host" className="sr-only">
               Custom domain hostname
@@ -375,10 +375,10 @@ export default function EnterprisePage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-semibold text-[#0E1726]">
-              AI Business Card Reader (Vision OCR)
+              Business card reader
             </h2>
             <p className="mt-0.5 text-xs text-[#526075]">
-              Upload a photo of a paper business card or paste raw text to extract contact fields into your CRM.
+              Upload a photo of a paper business card or paste the text to extract contact fields.
             </p>
           </div>
           <button
@@ -466,7 +466,7 @@ export default function EnterprisePage() {
             ].map(([label, val]) => (
               <div key={String(label)}>
                 <dt className="font-medium text-[#526075]">{label}</dt>
-                <dd className="mt-0.5 font-semibold text-[#0E1726]">{val || "—"}</dd>
+                <dd className="mt-0.5 font-semibold text-[#0E1726]">{val || "-"}</dd>
               </div>
             ))}
           </dl>

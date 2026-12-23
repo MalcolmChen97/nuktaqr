@@ -73,7 +73,7 @@ export function buildGoogleWalletSaveUrl(
       signed: false,
       saveUrl: null,
       objectPayload: genericObject,
-      note: "Add GOOGLE_WALLET_ISSUER_ID, GOOGLE_WALLET_SERVICE_ACCOUNT_EMAIL, and GOOGLE_WALLET_PRIVATE_KEY ($0 Google Wallet Issuer account) to sign live Save to Google Wallet links.",
+      note: "Add GOOGLE_WALLET_ISSUER_ID, GOOGLE_WALLET_SERVICE_ACCOUNT_EMAIL, and GOOGLE_WALLET_PRIVATE_KEY to sign Save to Google Wallet links.",
     };
   }
 
@@ -142,6 +142,6 @@ export function buildAppleWalletDeferredPass(input: WalletPassInput) {
     status: "deferred_paid_signing" as const,
     passJson,
     nextStep:
-      "Apple Wallet .pkpass signing requires an Apple Developer Program membership ($99/yr) to issue APPLE_PASS_CERT_BASE64 and APPLE_WWDR_CERT_BASE64. Deferred for later; manifest is ready.",
+      "Apple Wallet .pkpass signing requires an Apple Developer Program membership to issue APPLE_PASS_CERT_BASE64 and APPLE_WWDR_CERT_BASE64.",
   };
 }
