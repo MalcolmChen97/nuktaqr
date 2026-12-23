@@ -39,6 +39,13 @@ export function buildGoogleWalletSaveUrl(
   const classId = `${issuerId || "UNCONFIGURED_ISSUER"}.nuktaqr_${input.passType || "business_card"}`;
   const objectId = `${issuerId || "UNCONFIGURED_ISSUER"}.${input.serialNumber.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
 
+  // GenericClass only requires `id`. Embedding it in the save JWT lets Google
+  // Wallet create the class just-in-time when the visitor saves the pass.
+  // classTemplateInfo is optional; Google falls back to default field display.
+  const genericClass = {
+    id: classId,
+  };
+
   const genericObject = {
     id: objectId,
     classId,
@@ -78,6 +85,7 @@ export function buildGoogleWalletSaveUrl(
     iat: Math.floor(Date.now() / 1000),
     origins,
     payload: {
+      genericClasses: [genericClass],
       genericObjects: [genericObject],
     },
   };
