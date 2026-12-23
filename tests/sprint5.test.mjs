@@ -67,6 +67,7 @@ test("Google Wallet RS256 JWT verifies cryptographically and Apple Wallet stays 
   const walletSource = readFileSync(resolve("apps/web/src/lib/wallet.ts"), "utf8");
   assert.ok(walletSource.includes("deferred_paid_signing"));
   assert.ok(walletSource.includes("https://pay.google.com/gp/v/save/"));
+  assert.ok(walletSource.includes("genericClasses"));
 });
 
 test("email dispatcher supports Resend HTTP API and local zero-cost fallback", () => {

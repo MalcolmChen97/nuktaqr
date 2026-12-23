@@ -15,6 +15,15 @@ import {
 } from "../apps/web/src/lib/google-wallet-save.ts";
 import { buildAppleWalletDeferredPass, buildGoogleWalletSaveUrl } from "../apps/web/src/lib/wallet.ts";
 
+const GOOGLE_WALLET_JWT_SAFE_LENGTH = 1800;
+
+function decodeJwtPayload(jwt) {
+  const payload = jwt.split(".")[1];
+  assert.equal(typeof payload, "string");
+  const padded = payload.replace(/-/g, "+").replace(/_/g, "/");
+  return JSON.parse(Buffer.from(padded, "base64").toString("utf8"));
+}
+
 const webSrc = path.resolve("apps/web/src");
 const LIVE_SAVE_URL =
   "https://pay.google.com/gp/v/save/eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.payload.signature";
@@ -119,6 +128,24 @@ test("buildGoogleWalletSaveUrl signed responses satisfy the client save-link con
   assert.equal(getGoogleWalletSaveUrl(signed), signed.saveUrl);
   assert.equal(interpretGoogleWalletApiResult(true, signed).saveUrl, signed.saveUrl);
 
+  const claims = decodeJwtPayload(signed.jwt);
+  assert.equal(claims.aud, "google");
+  assert.equal(claims.typ, "savetowallet");
+  assert.equal(claims.iss, "wallet@example.iam.gserviceaccount.com");
+  assert.deepEqual(claims.origins, ["https://qr.nzamuwe.com"]);
+  assert.equal(Array.isArray(claims.payload.genericClasses), true);
+  assert.equal(claims.payload.genericClasses.length, 1);
+  assert.equal(claims.payload.genericClasses[0].id, "3388000000000000000.nuktaqr_business_card");
+  assert.equal(claims.payload.genericObjects.length, 1);
+  assert.equal(claims.payload.genericObjects[0].id, "3388000000000000000.nukta-demo");
+  assert.equal(
+    claims.payload.genericObjects[0].classId,
+    claims.payload.genericClasses[0].id
+  );
+  assert.equal(claims.payload.genericObjects[0].cardTitle.defaultValue.value, "NuktaQR");
+  assert.equal(claims.payload.genericObjects[0].header.defaultValue.value, "Demo User");
+  assert.equal(signed.jwt.length <= GOOGLE_WALLET_JWT_SAFE_LENGTH, true);
+
   const previousIssuer = process.env.GOOGLE_WALLET_ISSUER_ID;
   const previousEmail = process.env.GOOGLE_WALLET_SERVICE_ACCOUNT_EMAIL;
   const previousKey = process.env.GOOGLE_WALLET_PRIVATE_KEY;
@@ -146,6 +173,69 @@ test("buildGoogleWalletSaveUrl signed responses satisfy the client save-link con
     if (previousKey === undefined) delete process.env.GOOGLE_WALLET_PRIVATE_KEY;
     else process.env.GOOGLE_WALLET_PRIVATE_KEY = previousKey;
   }
+});
+
+test("signed save JWT embeds the Generic Pass class referenced by the object", () => {
+  const { privateKey } = generateKeyPairSync("rsa", {
+    modulusLength: 2048,
+    publicKeyEncoding: { type: "spki", format: "pem" },
+    privateKeyEncoding: { type: "pkcs8", format: "pem" },
+  });
+
+  const signed = buildGoogleWalletSaveUrl(
+    {
+      serialNumber: "nukta-demo",
+      fullName: "Demo User",
+      jobTitle: "Founder",
+      company: "NuktaQR",
+      qrUrl: "https://qr.nzamuwe.com/p/demo",
+    },
+    {
+      issuerId: "3388000000023264978",
+      serviceAccountEmail: "nuktaqr-wallet@nuktaqr.iam.gserviceaccount.com",
+      privateKey,
+      origins: ["https://qr.nzamuwe.com"],
+    }
+  );
+
+  const claims = decodeJwtPayload(signed.jwt);
+  const genericClass = claims.payload.genericClasses[0];
+  const genericObject = claims.payload.genericObjects[0];
+
+  assert.equal(genericClass.id, "3388000000023264978.nuktaqr_business_card");
+  assert.equal(genericObject.classId, genericClass.id);
+  assert.equal(genericObject.id, "3388000000023264978.nukta-demo");
+  assert.equal(genericObject.state, "ACTIVE");
+  assert.equal(genericObject.subheader.defaultValue.value, "Founder");
+  assert.equal("classTemplateInfo" in genericClass, false);
+  assert.equal(signed.jwt.length <= GOOGLE_WALLET_JWT_SAFE_LENGTH, true);
+});
+
+test("event-ticket save JWTs keep class and object IDs aligned", () => {
+  const { privateKey } = generateKeyPairSync("rsa", {
+    modulusLength: 2048,
+    publicKeyEncoding: { type: "spki", format: "pem" },
+    privateKeyEncoding: { type: "pkcs8", format: "pem" },
+  });
+
+  const signed = buildGoogleWalletSaveUrl(
+    {
+      serialNumber: "ticket 42",
+      fullName: "Ada Lovelace",
+      qrUrl: "https://qr.nzamuwe.com/p/event",
+      passType: "event-ticket",
+    },
+    {
+      issuerId: "3388000000023264978",
+      serviceAccountEmail: "nuktaqr-wallet@nuktaqr.iam.gserviceaccount.com",
+      privateKey,
+    }
+  );
+
+  const claims = decodeJwtPayload(signed.jwt);
+  assert.equal(claims.payload.genericClasses[0].id, "3388000000023264978.nuktaqr_event-ticket");
+  assert.equal(claims.payload.genericObjects[0].classId, claims.payload.genericClasses[0].id);
+  assert.equal(claims.payload.genericObjects[0].id, "3388000000023264978.ticket_42");
 });
 
 test("Apple Wallet deferred responses keep the existing visitor message", () => {
