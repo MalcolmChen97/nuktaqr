@@ -1,3 +1,8 @@
+export interface VCardSocialLink {
+  label?: string;
+  url: string;
+}
+
 export interface VCardInput {
   firstName: string;
   lastName?: string;
@@ -8,6 +13,38 @@ export interface VCardInput {
   website?: string;
   address?: string;
   note?: string;
+  socialLinks?: VCardSocialLink[];
+}
+
+export function escapeVCardText(value: string): string {
+  return value
+    .replace(/\\/g, "\\\\")
+    .replace(/\r\n|\r|\n/g, "\\n")
+    .replace(/;/g, "\\;")
+    .replace(/,/g, "\\,");
+}
+
+function sanitizeVCardUri(value: string): string {
+  return value.replace(/[\r\n]+/g, "").trim();
+}
+
+export function parseSocialLinksText(raw?: string): VCardSocialLink[] {
+  if (!raw) return [];
+  const links: VCardSocialLink[] = [];
+  for (const line of raw.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    const pipeIdx = trimmed.indexOf("|");
+    if (pipeIdx !== -1) {
+      const label = trimmed.slice(0, pipeIdx).trim();
+      const url = sanitizeVCardUri(trimmed.slice(pipeIdx + 1));
+      if (url) links.push({ label: label || undefined, url });
+    } else {
+      const url = sanitizeVCardUri(trimmed);
+      if (url) links.push({ url });
+    }
+  }
+  return links;
 }
 
 export function buildVCard4(input: VCardInput): string {
@@ -15,16 +52,29 @@ export function buildVCard4(input: VCardInput): string {
   const lines = [
     "BEGIN:VCARD",
     "VERSION:4.0",
-    `N:${input.lastName ?? ""};${input.firstName};;;`,
-    `FN:${fullName}`,
+    `N:${escapeVCardText(input.lastName ?? "")};${escapeVCardText(input.firstName)};;;`,
+    `FN:${escapeVCardText(fullName)}`,
   ];
-  if (input.organization) lines.push(`ORG:${input.organization}`);
-  if (input.title) lines.push(`TITLE:${input.title}`);
-  if (input.phone) lines.push(`TEL;TYPE=work,voice:${input.phone}`);
-  if (input.email) lines.push(`EMAIL;TYPE=work:${input.email}`);
-  if (input.website) lines.push(`URL:${input.website}`);
-  if (input.address) lines.push(`ADR;TYPE=work:;;${input.address};;;;`);
-  if (input.note) lines.push(`NOTE:${input.note}`);
+  if (input.organization) lines.push(`ORG:${escapeVCardText(input.organization)}`);
+  if (input.title) lines.push(`TITLE:${escapeVCardText(input.title)}`);
+  if (input.phone) lines.push(`TEL;TYPE=work,voice:${sanitizeVCardUri(input.phone)}`);
+  if (input.email) lines.push(`EMAIL;TYPE=work:${sanitizeVCardUri(input.email)}`);
+  if (input.website) lines.push(`URL:${sanitizeVCardUri(input.website)}`);
+  if (input.address) lines.push(`ADR;TYPE=work:;;${escapeVCardText(input.address)};;;;`);
+  if (input.note) lines.push(`NOTE:${escapeVCardText(input.note)}`);
+  for (const link of input.socialLinks ?? []) {
+    const url = sanitizeVCardUri(link.url);
+    if (!url) continue;
+    const typeToken = (link.label ?? "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9-]/g, "");
+    if (typeToken) {
+      lines.push(`X-SOCIALPROFILE;type=${typeToken}:${url}`);
+    } else {
+      lines.push(`URL:${url}`);
+    }
+  }
   lines.push("END:VCARD");
   return lines.join("\r\n");
 }

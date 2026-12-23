@@ -30,6 +30,7 @@ export const SOLUTION_FIELDS: Record<string, SolutionField[]> = {
     { key: "website", label: "Website", type: "url", placeholder: "https://nzamuwe.com" },
     { key: "address", label: "Location / Address", type: "text", placeholder: "Nairobi, Kenya" },
     { key: "bio", label: "Short Bio", type: "textarea", placeholder: "About me..." },
+    { key: "socialLinksText", label: "Social Profiles (one per line: Platform | URL)", type: "textarea", placeholder: "LinkedIn | https://linkedin.com/in/princenzmw\nX | https://x.com/princenzmw\nGitHub | https://github.com/princenzmw" },
     { key: "enableContactExchange", label: "Enable Two-Way Contact Exchange Form", type: "checkbox" },
   ],
   "multi-url": [
@@ -140,6 +141,9 @@ export const SOLUTION_FIELDS: Record<string, SolutionField[]> = {
     { key: "phone", label: "Phone", type: "tel", placeholder: "+254 700 000 000" },
     { key: "email", label: "Email", type: "email", placeholder: "hello@nzamuwe.com" },
     { key: "organization", label: "Company", type: "text", placeholder: "NuktaQR" },
+    { key: "title", label: "Job Title", type: "text", placeholder: "Founder & Data Scientist" },
+    { key: "website", label: "Website", type: "url", placeholder: "https://nzamuwe.com" },
+    { key: "address", label: "Address", type: "text", placeholder: "Nairobi, Kenya" },
   ],
   "app-download": [
     { key: "appName", label: "App Name", type: "text", placeholder: "Nukta Mobile", required: true },
@@ -222,6 +226,9 @@ export function buildDirectQrContent(
         phone: str("phone") || undefined,
         email: str("email") || undefined,
         organization: str("organization") || undefined,
+        title: str("title") || undefined,
+        website: str("website") || undefined,
+        address: str("address") || undefined,
       });
     case "email":
       return `mailto:${str("to")}?subject=${encodeURIComponent(str("subject"))}&body=${encodeURIComponent(str("body"))}`;

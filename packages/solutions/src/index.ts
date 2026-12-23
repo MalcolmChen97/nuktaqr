@@ -6,9 +6,12 @@ export {
 } from "./registry";
 export {
   buildVCard4,
+  escapeVCardText,
+  parseSocialLinksText,
   buildWifiPayload,
   buildGs1DigitalLink,
   type VCardInput,
+  type VCardSocialLink,
 } from "./serializers";
 export {
   SOLUTION_FIELDS,
