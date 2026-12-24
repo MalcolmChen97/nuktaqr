@@ -66,11 +66,11 @@ test("buildVCard4 escapes backslashes, commas, semicolons, and newlines per RFC 
 
 test("parseSocialLinksText and buildVCard4 emit optional social profile links", () => {
   const parsed = parseSocialLinksText(
-    "LinkedIn | https://linkedin.com/in/princenzmw\n\nX | https://x.com/princenzmw\nhttps://github.com/princenzmw"
+    "LinkedIn | https://linkedin.com/in/princenzmw\n\nX | http://x.com/princenzmw\nhttps://github.com/princenzmw"
   );
   assert.deepEqual(parsed, [
     { label: "LinkedIn", url: "https://linkedin.com/in/princenzmw" },
-    { label: "X", url: "https://x.com/princenzmw" },
+    { label: "X", url: "http://x.com/princenzmw" },
     { url: "https://github.com/princenzmw" },
   ]);
 
@@ -80,8 +80,44 @@ test("parseSocialLinksText and buildVCard4 emit optional social profile links", 
   });
   const lines = vcf.split("\r\n");
   assert.ok(lines.includes("X-SOCIALPROFILE;type=linkedin:https://linkedin.com/in/princenzmw"));
-  assert.ok(lines.includes("X-SOCIALPROFILE;type=x:https://x.com/princenzmw"));
+  assert.ok(lines.includes("X-SOCIALPROFILE;type=x:http://x.com/princenzmw"));
   assert.ok(lines.includes("URL:https://github.com/princenzmw"));
+});
+
+test("social links allow only http:// and https:// URLs and skip other schemes", () => {
+  const parsed = parseSocialLinksText(
+    [
+      "LinkedIn | javascript:alert(1)",
+      "Evil | data:text/html,<script>alert(1)</script>",
+      "Mail | mailto:hello@example.com",
+      "FTP | ftp://files.example.com",
+      "Bad | not-a-url",
+      "GitHub | https://github.com/princenzmw",
+      "Blog | http://example.com/blog",
+    ].join("\n")
+  );
+  assert.deepEqual(parsed, [
+    { label: "GitHub", url: "https://github.com/princenzmw" },
+    { label: "Blog", url: "http://example.com/blog" },
+  ]);
+
+  const vcf = buildVCard4({
+    firstName: "Prince",
+    socialLinks: [
+      { label: "LinkedIn", url: "javascript:alert(1)" },
+      { label: "Data", url: "data:text/plain,hi" },
+      { label: "GitHub", url: "https://github.com/princenzmw" },
+    ],
+  });
+  assert.ok(!vcf.includes("javascript:"));
+  assert.ok(!vcf.includes("data:"));
+  assert.ok(vcf.includes("X-SOCIALPROFILE;type=github:https://github.com/princenzmw"));
+});
+
+test("parseSocialLinksText returns [] for non-string input", () => {
+  for (const bad of [null, undefined, 123, true, {}, ["https://github.com/princenzmw"]]) {
+    assert.deepEqual(parseSocialLinksText(bad), []);
+  }
 });
 
 test("digital-business-card and static vcard fields and vcard route wire the new properties", () => {
