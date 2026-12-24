@@ -14,10 +14,34 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteTitle = "NuktaQR";
+const siteDescription =
+  "Open-source dynamic QR codes, hosted pages, scan analytics, bulk print sheets, and wallet passes.";
+
 export const metadata: Metadata = {
-  title: "NuktaQR",
-  description:
-    "Open-source dynamic QR codes, hosted pages, scan analytics, bulk print sheets, and wallet passes.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    type: "website",
+    siteName: siteTitle,
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "NuktaQR",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/opengraph-image.png"],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
