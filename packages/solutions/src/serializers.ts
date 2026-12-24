@@ -28,8 +28,17 @@ function sanitizeVCardUri(value: string): string {
   return value.replace(/[\r\n]+/g, "").trim();
 }
 
-export function parseSocialLinksText(raw?: string): VCardSocialLink[] {
-  if (!raw) return [];
+function isHttpUrl(value: string): boolean {
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+export function parseSocialLinksText(raw?: unknown): VCardSocialLink[] {
+  if (typeof raw !== "string" || !raw) return [];
   const links: VCardSocialLink[] = [];
   for (const line of raw.split(/\r?\n/)) {
     const trimmed = line.trim();
@@ -38,10 +47,10 @@ export function parseSocialLinksText(raw?: string): VCardSocialLink[] {
     if (pipeIdx !== -1) {
       const label = trimmed.slice(0, pipeIdx).trim();
       const url = sanitizeVCardUri(trimmed.slice(pipeIdx + 1));
-      if (url) links.push({ label: label || undefined, url });
+      if (url && isHttpUrl(url)) links.push({ label: label || undefined, url });
     } else {
       const url = sanitizeVCardUri(trimmed);
-      if (url) links.push({ url });
+      if (url && isHttpUrl(url)) links.push({ url });
     }
   }
   return links;
@@ -63,8 +72,9 @@ export function buildVCard4(input: VCardInput): string {
   if (input.address) lines.push(`ADR;TYPE=work:;;${escapeVCardText(input.address)};;;;`);
   if (input.note) lines.push(`NOTE:${escapeVCardText(input.note)}`);
   for (const link of input.socialLinks ?? []) {
+    if (typeof link?.url !== "string") continue;
     const url = sanitizeVCardUri(link.url);
-    if (!url) continue;
+    if (!url || !isHttpUrl(url)) continue;
     const typeToken = (link.label ?? "")
       .trim()
       .toLowerCase()
