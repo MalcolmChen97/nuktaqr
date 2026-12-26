@@ -17,5 +17,6 @@ export {
   SOLUTION_FIELDS,
   getFieldsForSolution,
   buildDirectQrContent,
+  parseHideNuktaBranding,
   type SolutionField,
 } from "./fields";
